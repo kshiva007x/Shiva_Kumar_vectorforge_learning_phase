@@ -1,5 +1,5 @@
-#ifndef DISTANCE_HPP
-#define DISTANCE_HPP
+#ifndef VECSTORE_HPP
+#define VECSTORE_HPP
 
 #include<bits/stdc++.h>
 using namespace std;
