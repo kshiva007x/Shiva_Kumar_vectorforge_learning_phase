@@ -14,7 +14,7 @@ class VecStore{
         dimension=dim;
     }
     
-    void insert(int id,vector<double> v){
+    void insert(int id,const vector<double>& v){
         if(v.empty() || v.size()!=dimension){
             cout<<"INVALID VECTOR DIMENSION"<<endl;
         }else{
@@ -52,6 +52,10 @@ class VecStore{
     
     int size(){
         return sz;
+    }
+
+    const unordered_map<int,vector<double>>& getAll() const{
+        return vectors;
     }
 };
 
