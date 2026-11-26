@@ -1,5 +1,5 @@
-#ifndef SEARCH_HPP
-#define SEARCH_HPP
+#ifndef VECTORENGINE_HPP
+#define VECTORENGINE_HPP
 
 #include<bits/stdc++.h>
 #include<VectorStore.hpp>
