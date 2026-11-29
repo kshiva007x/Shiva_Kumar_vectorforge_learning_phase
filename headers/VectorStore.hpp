@@ -14,23 +14,30 @@ class VecStore{
         dimension=dim;
     }
     
-    void insert(int id,const vector<double>& v){
+    int insert(int id,const vector<double>& v){
         if(v.empty() || v.size()!=dimension){
             cout<<"INVALID VECTOR DIMENSION"<<endl;
+            return -1;
         }else{
-            if(vectors.find(id)==vectors.end())         //sz increases only when new insertion,not for updations
+            if(vectors.find(id)==vectors.end()){        //sz increases only when new insertion,not for updations
+            vectors[id]=v;     
             sz++;
-            
-            vectors[id]=v;      
+            return 1;
+            }else{
+            vectors[id]=v;
+            return 2; 
+            }
         }
     }
     
-    void remove(int id){
+    bool remove(int id){
         if(vectors.find(id)==vectors.end()){
             cout<<"INVALID ID"<<endl;
+            return false;
         }else{
             vectors.erase(id);
             sz--;
+            return true;
         }
     }
     
@@ -56,6 +63,12 @@ class VecStore{
 
     const unordered_map<int,vector<double>>& getAll() const{
         return vectors;
+    }
+
+    void clearStore(){
+        vectors.clear();
+        cout<<"CLEARED"<<endl;
+        return;
     }
 };
 

@@ -28,8 +28,10 @@ private:
     Search(VecStore& s):  store(s) {}       //we use the same store instead of copying everytime
 
     vector<res> topKSearches(int K,const vector<double> &query,string type){
-        if(K<=0)
+        if(K<=0 || K>store.size()){
+        cout<<"INVALID K VALUE OR K IS GREATER THAN TOTAL NUMBER OF VECTORS IN STORE"<<endl;
         return {};
+        }
 
         const unordered_map<int,vector<double>> &mp=store.getAll();
         priority_queue<res,vector<res>,Compare> pq;     //declared as a local variable cuz member variable declaration creates problem if we use a same object for multiple times with diff Comp methods
@@ -47,6 +49,9 @@ private:
                 temp.score = c->calculate(it.second,query);  
             }else if(type == "D"){
                 temp.score = d->calculate(it.second,query);
+            }else{
+                cout<<"INVALID METRIC TYPE"<<endl;
+                return {};
             }
                 temp.id=it.first;
                 temp.v=it.second;

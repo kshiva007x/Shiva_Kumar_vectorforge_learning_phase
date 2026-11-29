@@ -65,14 +65,26 @@ public:
         throw runtime_error("Unable to open log file"); 
 
         string line;
-        stringstream ss;
         vector<string> v;
 
-        while(ss>>line){
+        while(getline(fin,line)){
             v.push_back(line);
         }
 
         return v;
+    }
+
+    void logClear(){
+        ofstream fout;
+        fout.open(filePath,ios::app);
+        
+        if(!fout.is_open())
+        throw runtime_error("Unable to open log file");
+        
+        fout <<"CLEAR";
+        
+        fout<<'\n';     //first used endl and changed it to '\n' because endl flushes stream's buffer which is automatically done while fout.close()
+        fout.close();
     }
 };
 

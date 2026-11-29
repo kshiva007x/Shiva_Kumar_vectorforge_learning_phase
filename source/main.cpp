@@ -1,36 +1,67 @@
-
 #include <bits/stdc++.h>
-#include <VectorStore.hpp>
-#include <Distance.hpp>
 #include <VectorEngine.hpp>
 using namespace std;
 
 int main() {
-    VecStore store(2);
+        string command;
+        
+        
+        cout<<"ENTER THE DIMENSION OF VECTORS IN VECTORSTORE"<<endl;
+        cout<<"NOTE: IF LOG ENTRIES EXISTS GO WITH SAME DIMENSION"<<endl<<"OTHERWISE YOU CAN PROVIDE ANY DIMENSION"<<endl;
+        int dimension;
+        cin>>dimension;
+        
+        VectorEngine engine(dimension);
+        
+        while(getline(cin,command)){
+            stringstream ss(command);
 
-    store.insert(1, {1, 2});
-    store.insert(2, {3, 4});
+            string operation;
+            if(!(ss>>operation))
+            continue;
 
-    // Insert ID 1 again with a different vector
-    store.insert(1, {5, 6});
+            if(operation=="INSERT" || operation == "UPDATE"){ 
+                int id;
+                vector<double> input_vector;
+                double ele; 
 
-    cout << "Store size: " << store.size() << '\n';
+                ss>>id;
+                while(ss>>ele)
+                input_vector.push_back(ele);
 
-    Search s(store);
+                engine.insert(id,input_vector);
+            }else if(operation=="DELETE"){
+                int id;
+                ss>>id;
 
-    vector<double> query = {5, 6};
+                engine.remove(id);
+            }else if(operation=="SEARCH"){
+                int K;
+                double ele;
+                vector<double> input_vector;
+                string metric;
 
-    auto ans = s.topKSearches(2, query, "C");
+                ss>>K;
+                while(ss>>ele)
+                input_vector.push_back(ele);
 
-    for(auto &x : ans) {
-        cout << "ID: " << x.id ;
+                ss.clear();
+                ss >> metric;       //clear() resets the failbit.
 
-        double rounded = round(x.score * 100000.0) / 100000.0;
-        cout<< " Score: " << rounded ;
-        cout << " Vector: " ;
-        for(auto it:x.v)
-        cout<<it<<" ";
-        cout<<endl;
-    }
+                engine.topKSearches(K,input_vector,metric);
+            }else if(operation=="CLEAR"){
+                engine.clearStore();
+            }else if(operation=="SHOW"){
+                engine.showStore();
+            }else if(operation=="RECOVER"){
+                engine.recover();
+            }else if(operation=="QUIT"){
+                break;
+            }else{
+                cout<<"INVALID OPERATION"<<endl;
+            }
+        }
+
+    return 0;
 }
 
