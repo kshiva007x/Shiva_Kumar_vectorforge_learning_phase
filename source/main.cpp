@@ -3,8 +3,10 @@
 using namespace std;
 
 int main() {
+        ofstream fout("data/log.txt", ios::trunc);
+        fout.close();
+
         string command;
-        
         
         cout<<"ENTER THE DIMENSION OF VECTORS IN VECTORSTORE"<<endl;
         cout<<"NOTE: IF LOG ENTRIES EXISTS GO WITH SAME DIMENSION"<<endl<<"OTHERWISE YOU CAN PROVIDE ANY DIMENSION"<<endl;
