@@ -3,9 +3,6 @@
 using namespace std;
 
 int main() {
-        ofstream fout("data/log.txt", ios::trunc);
-        fout.close();
-
         string command;
         
         cout<<"ENTER THE DIMENSION OF VECTORS IN VECTORSTORE"<<endl;
